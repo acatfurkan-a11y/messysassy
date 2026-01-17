@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Özür Dilerim ❤️</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #4a2c2a;
+    }
+
+    .card {
+      background: white;
+      max-width: 500px;
+      width: 90%;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      text-align: center;
+      animation: fadeIn 1.2s ease;
+    }
+
+    h1 {
+      margin-top: 0;
+      font-size: 2.2rem;
+    }
+
+    p {
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+    .heart {
+      font-size: 3rem;
+      animation: beat 1.2s infinite;
+      margin: 15px 0;
+    }
+
+    button {
+      background: #ff6f91;
+      border: none;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 30px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin: 10px 5px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    button.secondary {
+      background: #ccc;
+      color: #333;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .spotify {
+      margin-bottom: 20px;
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    @keyframes slowBeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+      50% { transform: scale(1.2); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Özür Dilerim 🌸</h1>
+    <div id="heart" class="heart">❤️</div>
+
+    <div id="spotify" class="spotify hidden">
+      <iframe style="border-radius:12px" 
+        src="https://open.spotify.com/embed/track/02ATcjECCMPKajN0jVlu7H?utm_source=generator" 
+        width="100%" height="80" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    </div>
+
+    <button onclick="showMusic()">Müziği Başlat ❤️</button>
+
+    <p id="text1">
+      Seni kırdıysam, üzdüysem ya da kalbinde en ufak bir ağırlık bıraktıysam
+      gerçekten çok üzgünüm. Bazen kelimelerim ya da davranışlarım kalbimdeki
+      sevgiyi tam anlatamıyor.
+    </p>
+
+    <button onclick="showMore()">Devamını Oku</button>
+
+    <p id="text2" class="hidden">
+      Bilmeni isterim ki sen benim için çok değerlisin. Gülüşün, sesin,
+      varlığın hayatımı güzelleştiriyor. Lütfen beni affet… 💕
+    </p>
+
+    <div id="choices" class="hidden">
+      <p><strong>Beni affediyor musun?</strong></p>
+      <button onclick="forgiven()">Affettim 💖</button>
+      <button class="secondary" onclick="notForgiven()">Affetmedim 😢</button>
+    </div>
+
+    <p id="result" class="hidden"></p>
+  </div>
+
+  <script>
+    function showMusic() {
+      document.getElementById('spotify').classList.remove('hidden');
+    }
+
+    function showMore() {
+      document.getElementById('text2').classList.remove('hidden');
+      document.getElementById('choices').classList.remove('hidden');
+    }
+
+    function forgiven() {
+      const result = document.getElementById('result');
+      result.innerHTML = 'Bu benim için dünyalara bedel 💖 Seni çok seviyorum.';
+      result.classList.remove('hidden');
+    }
+
+    function notForgiven() {
+      const result = document.getElementById('result');
+      result.innerHTML = 'Anlıyorum… Sana zaman tanıyorum. Ben buradayım 🤍';
+      result.classList.remove('hidden');
+
+      // Kalp animasyonunu yavaşlat
+      document.getElementById('heart').style.animation = 'slowBeat 2.5s infinite';
+    }
+  </script>
+</body>
+</html>
